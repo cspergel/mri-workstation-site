@@ -26,6 +26,7 @@
   --color-accent-ink: #04060a;
   --color-focus: #57ecd5;
   --color-caution: #f5c06b;
+  --mask-ink: #000;              /* alpha-only, for mask-image; never painted */
 
   --font-display: "Instrument Sans", ui-sans-serif, "Segoe UI", system-ui, sans-serif;
   --font-body: "Instrument Sans", ui-sans-serif, "Segoe UI", system-ui, sans-serif;

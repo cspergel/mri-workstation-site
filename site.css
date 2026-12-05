@@ -3,6 +3,7 @@
  * axes: ink/grotesk/aqua · posture: Stage · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · dismissed 9 · eleven sections, past the six-to-nine guide: the user asked for the visuals, the interaction tools, the pathology screening and the held-out validation each shown in full, so cutting a section would cut one of those subjects rather than tighten the page */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, a showcase drifts into a feature list; the page argues provenance instead and gives the not-found count its own band */
+/* Hallmark · dismissed 30b · no icon library is loaded: the only paths on the page are the wordmark's two circles and one play triangle, both written for this page */
 /* Hallmark · dismissed 58 · the page runs long because its subject is evidence: two citation tables with DOIs and a cohort, the aneurysm method list and the limits; every screen is a figure or a table with its caption, and the copy was cut twice rather than padded */
 /* Hallmark · theme: the project's own phosphor console system, preserved from frontend/src/index.css:5-50, in place of the dealt themes (Kiln, Wayfind, Spore), none of which can carry a dark clinical imaging tool */
 @import url("./tokens.css");
@@ -141,8 +142,8 @@ figcaption { font-size: var(--text-sm); color: var(--color-muted); max-width: 70
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
   /* the film carries its own grey studio backdrop; feather it so the plate
      dissolves into the page instead of sitting on it as a lighter rectangle */
-  -webkit-mask-image: radial-gradient(118% 92% at 50% 48%, #000 52%, transparent 100%);
-  mask-image: radial-gradient(118% 92% at 50% 48%, #000 52%, transparent 100%);
+  -webkit-mask-image: radial-gradient(118% 92% at 50% 48%, var(--mask-ink) 52%, transparent 100%);
+  mask-image: radial-gradient(118% 92% at 50% 48%, var(--mask-ink) 52%, transparent 100%);
 }
 .peel__pause {
   position: absolute;
@@ -370,3 +371,24 @@ td .src { font-family: var(--font-outlier); font-size: var(--text-sm); color: va
   .bento__cell { grid-column: 1 / -1; }
   .playbtn { inset-block-end: var(--space-md); inset-inline-start: var(--space-md); min-height: 44px; padding: 0 var(--space-md); font-size: var(--text-sm); }
 }
+
+/* ---------- rail ---------- */
+
+.rail {
+  margin: 0; padding: 0 var(--gutter) var(--space-md); list-style: none;
+  display: flex; gap: var(--gap-columns);
+  overflow-x: auto; scroll-snap-type: x mandatory;
+  /* without this the first snap point lands past the gutter and the rail self-scrolls */
+  scroll-padding-inline: var(--gutter);
+  scrollbar-color: var(--color-rule-2) transparent;
+}
+.rail:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
+.rail__item { flex: none; scroll-snap-align: start; }
+.rail__item figure { margin: 0; display: grid; gap: var(--space-sm); }
+.rail__item .media { height: 300px; width: auto; }
+.rail__item .media img { height: 100%; width: auto; max-width: none; }
+.rail__item figcaption { font-size: var(--text-sm); color: var(--color-muted); max-width: 44ch; }
+.rail__item figcaption strong { color: var(--color-ink-2); font-weight: 600; display: block; }
+
+@media (max-width: 60rem) { .rail { padding-inline: var(--gutter); } .rail__item .media { height: 220px; } }
+@media (max-width: 40rem) { .rail__item .media { height: 180px; } }

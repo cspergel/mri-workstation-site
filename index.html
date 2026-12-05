@@ -38,8 +38,13 @@
 
 <main id="main">
 
-  <!-- Hero: Stage. The signature is the peel control. -->
+  <!-- Hero: the film bleeds off the edge, with one real readout from the same scan -->
   <section class="hero">
+    <div class="hero__media" aria-hidden="true">
+      <video class="peelfilm" autoplay muted loop playsinline preload="metadata"
+             poster="./media/peel-poster.webp" width="720" height="880"></video>
+      <div class="hero__fade"></div>
+    </div>
     <div class="container grid12 hero__inner">
       <div class="hero__text">
         <h1>A whole-body MRI, taken apart.</h1>
@@ -48,18 +53,20 @@
           <a class="btn btn--primary" href="#look">See what it does</a>
           <a class="btn btn--quiet" href="#sources">Where the numbers come from</a>
         </div>
+        <p class="hero__cap">Behind: half skin, half muscle, built from the scan&rsquo;s own shapes. An illustration, for looking, not measuring.</p>
       </div>
-
-      <figure class="peel">
-        <div class="peel__stage">
-          <video class="peelfilm" autoplay muted loop playsinline preload="metadata"
-                 poster="./media/peel-poster.webp" width="720" height="880"
-                 aria-label="A slow turn of the body rebuilt from the scan, one half smooth ivory skin, the other half the muscle underneath."></video>
-          <button type="button" class="peel__pause" aria-pressed="false">Pause</button>
-        </div>
-        <figcaption class="peel__cap">Half skin, half muscle, built from the scan&rsquo;s own shapes. An illustration, for looking, not measuring.</figcaption>
-      </figure>
-</section>
+      <aside class="readout">
+        <p class="readout__lab">Measured on the scan behind this</p>
+        <dl class="readout__rows">
+          <div><dt>Erector spinae, left</dt><dd class="num">629 cm&sup3;</dd></div>
+          <div><dt>Erector spinae, right</dt><dd class="num">731 cm&sup3;</dd></div>
+          <div><dt>Gluteus medius</dt><dd class="num">254 / 242 cm&sup3;</dd></div>
+        </dl>
+        <p class="readout__src">TotalSegmentator, on this study&rsquo;s own Dixon series.</p>
+      </aside>
+      <button type="button" class="peel__pause" aria-pressed="false">Pause</button>
+    </div>
+  </section>
 
   <!-- Rows: the argument, in the order the pipeline runs -->
   <section class="section">

@@ -310,7 +310,7 @@
     <div class="container">
       <div class="head">
         <h2>Every model, named</h2>
-        <p class="lead">Nothing here is a proprietary engine. Each model is published, each one runs on this machine, and each is listed with what it is actually for.</p>
+        <p class="lead">Every model that touches the scan is listed here. The segmentation and detection models are published with open weights and run on this machine. The reader is Claude, which is neither.</p>
       </div>
       <div class="tablewrap" tabindex="0" role="region" aria-label="The published models the workstation runs, scrollable">
         <table>
@@ -329,6 +329,7 @@
             <tr><td>RSNA 2025, second place</td><td>Aneurysm probability for the scan and for 13 artery sites</td><td>BraveCoWCoW, weights Apache-2.0</td></tr>
             <tr><td>VIBESegmentator 282</td><td>Catches water and fat images swapped by the scanner, before anything is measured from them</td><td>Graf 2025<span class="src">arXiv:2502.14659</span></td></tr>
             <tr><td>SynthStrip</td><td>Separates brain from skull before the brain models run</td><td>Ships with FreeSurfer</td></tr>
+            <tr><td>Claude Opus</td><td>Reads the study region by region, adjudicates the software reader and cites the images</td><td>Anthropic, proprietary, runs in the cloud</td></tr>
           </tbody>
         </table>
       </div>
@@ -501,6 +502,7 @@
           <li>Without contrast it is not a breast screen. Larger cysts and some solid masses show; small cancers routinely do not.</li>
           <li>The aneurysm screen is a screen, not a rule-out: the better of its two trained models still missed 2 patients in 15.</li>
           <li>Scans are supine, so spine angles and circumferences differ from standing references, and some cut-offs come from CT or DXA populations.</li>
+          <li>On published radiology-exam benchmarks, the best current models still score below board-certified radiologists. This replaces a radiologist&rsquo;s read for nothing.</li>
           <li>Magnitude-Dixon fat fraction is an estimate, not multi-echo PDFF. Experimental modules carry a reliability flag.</li>
         </ul>
       </div>

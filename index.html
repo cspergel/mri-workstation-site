@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MRI Workstation</title>
+<meta name="description" content="A local workstation that turns a whole-body MRI into about 190 measured structures, screens for pathology with more than one method, compares every number with a named population reference, and reads the study region by region.">
+<meta name="theme-color" content="#04060a">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="./site.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="container nav__inner">
+    <a class="wordmark" href="#main">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.45"/>
+        <circle cx="16" cy="16" r="5.5" fill="#27d6bd"/>
+      </svg>
+      MRI Workstation
+    </a>
+    <nav class="nav__links" aria-label="Sections">
+      <a href="#look">What it looks like</a>
+      <a href="#read">The read</a>
+      <a href="#screening">Screening</a>
+      <a href="#sources">Sources</a>
+      <a href="#limits">Limits</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero: Stage. The signature is the peel control. -->
+  <section class="hero">
+    <div class="container grid12 hero__inner">
+      <div class="hero__text">
+        <h1>A whole-body MRI, taken apart.</h1>
+        <p class="lead">Segmented, measured against published populations, and read region by region.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#look">See what it does</a>
+          <a class="btn btn--quiet" href="#sources">Where the numbers come from</a>
+        </div>
+      </div>
+
+      <div class="peel">
+        <div class="peel__stage">
+          <img src="./images/peel-1-you.webp" width="1100" height="1400" alt="Head and torso, the body surface rebuilt in 3D from the scan." loading="eager" decoding="async">
+          <img src="./images/peel-2-muscles.webp" class="is-on" width="1100" height="1400" alt="The same head and torso with the skin made translucent, showing the brain, cervical spine, lungs, heart, liver and shoulder muscles." loading="eager" decoding="async" fetchpriority="high">
+          <img src="./images/peel-3-organs.webp" width="1100" height="1400" alt="The same head and torso with the muscles removed, showing the organs and skeleton alone." loading="eager" decoding="async">
+        </div>
+        <div class="peel__control">
+          <span class="label" id="peel-label">Peel back the layers</span>
+          <div class="peel__switch" role="group" aria-labelledby="peel-label">
+            <button type="button" class="peel__btn" aria-pressed="false" data-peel="0">Surface</button>
+            <button type="button" class="peel__btn" aria-pressed="true" data-peel="1">Muscles</button>
+            <button type="button" class="peel__btn" aria-pressed="false" data-peel="2">Organs</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rows: the argument, in the order the pipeline runs -->
+  <section class="section">
+    <div class="container">
+      <div class="head">
+        <h2>What happens to the scan</h2>
+      </div>
+      <ol class="rows">
+        <li>
+          <h3>Segment</h3>
+          <p>Three model families outline about 190 structures: organs, skeleton, vessels, a hundred muscles, the fat compartments.</p>
+        </li>
+        <li>
+          <h3>Measure</h3>
+          <p>Fat compartments by fat-referenced integration, not a threshold. Per-muscle volumes and fat infiltration, organ volumes, liver fat, spine angles.</p>
+        </li>
+        <li>
+          <h3>Compare</h3>
+          <p>Every metric against a named population, labelled by how well the two methods actually match.</p>
+        </li>
+        <li>
+          <h3>Read</h3>
+          <p>Claude Opus reads region by region, cites the exact images, and has software measure what it locates.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Showcase: the visuals, big -->
+  <section class="section" id="look">
+    <div class="container">
+      <div class="head">
+        <h2>What it looks like</h2>
+        <p class="lead">Every structure is meshed in patient coordinates, so an outline drawn on the Dixon scan lands correctly on T2, STIR and the rest.</p>
+      </div>
+      <figure class="figure">
+        <div class="media">
+          <img src="./images/fat-map.webp" width="1600" height="901" alt="The 3D body with the skin made translucent, the skeleton visible and the visceral fat highlighted in pink, beside a panel breaking fat down into under the skin, hips and thighs, and around the organs." loading="lazy" decoding="async">
+        </div>
+        <figcaption>Where the fat sits, separated into the compartments that matter: under the skin, around the organs, hips and thighs, each measured on its own.</figcaption>
+      </figure>
+      <div class="grid12 pair">
+        <figure class="pair__a">
+          <div class="media">
+            <img src="./images/scan-outlined.webp" width="1600" height="901" alt="A lumbar MRI slice with the spinal canal and back muscles outlined in colour, beside a panel of spine measurements." loading="lazy" decoding="async">
+          </div>
+          <figcaption>Outlines drawn on the slice itself, exactly registered under zoom and pan.</figcaption>
+        </figure>
+        <figure class="pair__b">
+          <div class="media">
+            <img src="./images/brain.webp" width="1400" height="788" alt="The brain rendered in 3D with its regions coloured, beside brain volume measurements compared with age norms." loading="lazy" decoding="async">
+          </div>
+          <figcaption>Brain volumes against age norms.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Split: the interactive tools -->
+  <section class="section band">
+    <div class="container grid12 split">
+      <figure class="split__visual">
+        <div class="media">
+          <img src="./images/ask-ai.webp" width="1600" height="901" alt="The workstation with a conversational panel open beside the 3D body, answering a question about the scan." loading="lazy" decoding="async">
+        </div>
+      </figure>
+      <div class="split__text">
+        <h2>Point at anything</h2>
+        <ul class="plainlist">
+          <li><strong>Click a point</strong> and it names the structure under the cursor, with the true pixel value and the position in millimetres.</li>
+          <li><strong>Lasso a region</strong> and it samples that same region on every co-registered sequence, Dixon fat fraction, ADC, T2, then reads the combination and offers a differential.</li>
+          <li><strong>Ask in plain language</strong> and the answer moves the viewer to the structure it is talking about.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pinned: the read, with the evidence held in view -->
+  <section class="section" id="read">
+    <div class="container">
+      <div class="head">
+        <h2>How the read works</h2>
+        <p class="lead">The model is asked to behave like a reader who has to show their work.</p>
+      </div>
+      <div class="grid12 pinned">
+        <figure class="pinned__visual">
+          <div class="media">
+            <picture>
+              <source media="(max-width: 60rem)" srcset="./images/ai-finding-tall.webp">
+              <img src="./images/ai-finding.webp" width="1600" height="908" alt="A finding card reading: left maxillary sinus mucous retention cyst, benign, ONCO-RADS 1, with a software measurement of 19.6 by 11.9 millimetres over three slices, Dixon values, and the series and slice numbers it was seen on." loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <figcaption>One finding, with the measurement software produced and the images it was read on.</figcaption>
+        </figure>
+        <ol class="pinned__panels">
+          <li>
+            <h3>Region by region</h3>
+            <p>Each region is read on its own pass, and anything significant gets a verifying second pass.</p>
+          </li>
+          <li>
+            <h3>Coverage is printed, not assumed</h3>
+            <p>How many slices of each series were examined sits beside the finding, so a thin read looks thin.</p>
+          </li>
+          <li>
+            <h3>Findings cite their images</h3>
+            <p>Series and slice numbers you can open, not a description of somewhere in the study.</p>
+          </li>
+          <li>
+            <h3>Software does the measuring</h3>
+            <p>The model locates; a seeded half-maximum segmentation returns long axis, short axis, slices and volume.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screening: three methods and a held-out check -->
+  <section class="section" id="screening">
+    <div class="container">
+      <div class="head">
+        <h2>Screening for pathology</h2>
+        <p class="lead">The brain-artery aneurysm screen runs three independent methods, and will not show you a spot that only one of them found.</p>
+      </div>
+      <div class="grid12 split split--flip">
+        <figure class="split__visual">
+          <div class="media">
+            <img src="./images/arteries.webp" width="1400" height="766" alt="A time-of-flight angiogram of the brain arteries: the internal carotids rising on both sides into the circle of Willis, with the smaller cortical branches spreading above it." loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <div class="split__text">
+          <ol class="methods">
+            <li><span class="methods__n">1</span><span>A shape screen, flagging an inscribed radius at least 1.5 times the parent artery. It is a trigger for the other two, never a detector on its own.</span></li>
+            <li><span class="methods__n">2</span><span>A trained detector published by Di Noto and colleagues in 2023, weights under Apache-2.0, ported to PyTorch and checked against the original outputs to within 4 parts in a million.</span></li>
+            <li><span class="methods__n">3</span><span>An AI review of the images themselves.</span></li>
+          </ol>
+          <p>A call is <strong>confirmed</strong> when at least two methods support it and none is against. One method alone, or disagreement, makes it <strong>possible</strong>. A spot backed only by the shape screen is never shown.</p>
+        </div>
+      </div>
+
+      <div class="subhead">
+        <h3>Checked against scans it had never seen</h3>
+        <p>The Lausanne TOF-MRA cohort, OpenNeuro ds003949: 15 patients carrying 15 aneurysms from 3.9 to 20 mm, and 5 controls. Each subject was scored only by the fold that never trained on it.</p>
+      </div>
+      <div class="tablewrap" tabindex="0" role="region" aria-label="Aneurysm detector sensitivity at each cutoff, scrollable">
+        <table>
+          <thead>
+            <tr><th scope="col">Cutoff</th><th scope="col">Aneurysms found</th><th scope="col">False alarms per scan</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>0.30</td><td class="num">11 of 15</td><td class="num">3.15</td></tr>
+            <tr><td>0.35</td><td class="num">11 of 15</td><td class="num">1.65</td></tr>
+            <tr class="is-used"><td>0.40, the cutoff used</td><td class="num">11 of 15, or 73%</td><td class="num">1.00</td></tr>
+            <tr><td>0.50</td><td class="num">6 of 15</td><td class="num">0.05</td></tr>
+            <tr><td>0.60</td><td class="num">4 of 15</td><td class="num">0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Seventy-three per cent, with a 95% confidence interval from 48 to 89. It misses about one aneurysm in four, and five of the eleven it found scored in the same band as most of the false alarms. That is why nothing reaches you on the strength of the detector alone.</p>
+    </div>
+  </section>
+
+  <!-- Rows: the cross-checking argument -->
+  <section class="section">
+    <div class="container">
+      <div class="head">
+        <h2>Nothing is measured once</h2>
+      </div>
+      <ol class="rows">
+        <li>
+          <h3>Two segmentations, compared</h3>
+          <p>Models that cover the same structure are overlapped, their agreement is measured as Dice and reported, and left and right are corrected before anything is counted.</p>
+        </li>
+        <li>
+          <h3>A second reader</h3>
+          <p>An optional second AI read goes through the study in reverse order. Findings come back labelled agreed, reader one only, or reader two only.</p>
+        </li>
+        <li>
+          <h3>The outlines are graded</h3>
+          <p>Claude vision grades every segmentation overlay against the image it was drawn on, so a bad outline is caught before its measurement is believed.</p>
+        </li>
+        <li>
+          <h3>Measurements cross-calibrate</h3>
+          <p>The scoliosis estimate is cross-checked by two segmentations, tape measurements are compared against the MRI, and the two liver fat methods calibrate each other between studies.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Table: the comparison, with its sources -->
+  <section class="section" id="sources">
+    <div class="container">
+      <div class="head">
+        <h2>Where the numbers come from</h2>
+        <p class="lead">A measurement means little alone. Each is set against a named population, with the mismatch between methods stated.</p>
+      </div>
+      <div class="tablewrap" tabindex="0" role="region" aria-label="Measurements and their sources, scrollable">
+        <table>
+          <thead>
+            <tr><th scope="col">Measurement</th><th scope="col">Compared with</th><th scope="col">Source</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Body fat percentage</td>
+              <td>NHANES, DXA percentiles by age and sex</td>
+              <td>Borrud 2010<span class="src">NCHS Vital Health Stat 11(250)</span></td>
+            </tr>
+            <tr>
+              <td>Fat-free mass index</td>
+              <td>Adults aged 18 to 98</td>
+              <td>Schutz 2002<span class="src">doi:10.1038/sj.ijo.0802037</span></td>
+            </tr>
+            <tr>
+              <td>Skeletal muscle mass</td>
+              <td>468 adults, MRI</td>
+              <td>Janssen 2000<span class="src">doi:10.1152/jappl.2000.89.1.81</span></td>
+            </tr>
+            <tr>
+              <td>Visceral and subcutaneous fat</td>
+              <td>UK Biobank, MRI</td>
+              <td>Dai 2023<span class="src">doi:10.1002/jcsm.13181</span></td>
+            </tr>
+            <tr>
+              <td>Liver fat</td>
+              <td>UK Biobank, by age and sex</td>
+              <td>Wilman 2017<span class="src">doi:10.1371/journal.pone.0172921</span></td>
+            </tr>
+            <tr>
+              <td>Whole-body reference curves</td>
+              <td>Over 66,000 individuals, whole-body MRI</td>
+              <td>Jung 2026<span class="src">doi:10.1148/radiol.251939</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="figures">
+        <div>
+          <span class="n">19</span>
+          <span class="label">reference tables compiled</span>
+        </div>
+        <div>
+          <span class="n">96</span>
+          <span class="label">sources tagged by how each was read</span>
+        </div>
+        <div>
+          <span class="n">15</span>
+          <span class="label">values listed as not found</span>
+        </div>
+      </div>
+      <p class="lead figures__note">Fifty read in full text, thirty-two in the abstract only, six through a named secondary source, eight derived. Where a source gave no value, none was invented.</p>
+    </div>
+  </section>
+
+  <!-- Split: the peeled film -->
+  <section class="section band" id="peeled">
+    <div class="container grid12 split split--film">
+      <div class="split__text">
+        <h2>The peeled view</h2>
+        <p class="lead">Half porcelain skin, half muscle, turned slowly in front of you.</p>
+        <p>Blender builds the scene from the scan’s own skin hull and muscle surfaces, and local AI models polish the look. Nothing is tuned per person: the muscle side is whichever arm the scan captured best, and holes in the muscle wall are patched from the skin.</p>
+        <p class="note">It is an illustration made from the scan’s shapes, for looking, not for measuring. The app lists every liberty it takes: the frame stops below the face, the forearm is cut at the elbow, and the skin is never pulled over the breasts or groin.</p>
+      </div>
+      <figure class="split__visual split__visual--portrait">
+        <div class="media">
+          <video class="vid" controls preload="none" playsinline muted loop poster="./media/peel-poster.webp" width="720" height="880" aria-label="A turntable film of the body, one half smooth ivory skin, the other half the muscle underneath.">
+            <source src="./media/peel-film.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="playbtn">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>
+            Play the turn
+          </button>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Bento: the rest of the study -->
+  <section class="section">
+    <div class="container">
+      <div class="head">
+        <h2>The rest of the study</h2>
+      </div>
+      <div class="grid12 bento">
+        <figure class="bento__lead">
+          <div class="media">
+            <img src="./images/change.webp" width="1420" height="790" alt="A change table comparing two scans: visceral fat 1.2 to 1.1 litres, improved; subcutaneous fat 6.5 to 5.0 litres, improved; thigh muscle and core muscle area marked within measurement noise, each row carrying its own noise percentage." loading="lazy" decoding="async">
+          </div>
+          <figcaption>A prior study re-run through the same pipeline. Every change is set against that measurement’s own noise, so a change too small to trust is labelled as one.</figcaption>
+        </figure>
+        <figure class="bento__side">
+          <div class="media">
+            <img src="./images/left-vs-right.webp" width="1000" height="1570" alt="The legs and pelvis in 3D, each muscle shaded by how much bigger it is on one side than the other, orange for the larger side and blue for the smaller." loading="lazy" decoding="async">
+          </div>
+          <figcaption>Every muscle, left against right.</figcaption>
+        </figure>
+        <div class="bento__cell">
+          <h3>Brain</h3>
+          <p>Volumes against norms, white-matter hyperintensities, a Fazekas grade.</p>
+        </div>
+        <div class="bento__cell">
+          <h3>Spine</h3>
+          <p>Discs and Pfirrmann grade, canal, listhesis, the leg-length chain.</p>
+        </div>
+        <div class="bento__cell">
+          <h3>Joints</h3>
+          <p>Hip coverage, version and alpha angle, and a simulated range of motion that turns the femur until bone meets bone, then reports where it hit on the acetabular clock face.</p>
+        </div>
+        <div class="bento__cell">
+          <h3>Muscle signal</h3>
+          <p>An oedema screen across the whole muscle map.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Showcase: the running app -->
+  <section class="section band" id="tour">
+    <div class="container">
+      <div class="head">
+        <h2>The workstation, running</h2>
+      </div>
+      <figure class="figure">
+        <div class="media">
+          <video class="vid" controls preload="none" playsinline poster="./media/tour-poster.webp" width="1280" height="720" aria-label="A 26-second tour of the workstation.">
+            <source src="./media/tour-30s.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="playbtn">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>
+            Play the tour
+          </button>
+        </div>
+        <figcaption>Twenty-six seconds from the running workstation. Every study shown here is a demonstration dataset.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Statement: the limits, said plainly -->
+  <section class="section" id="limits">
+    <div class="container grid12 limits__grid">
+      <div class="limits__statement">
+        <p class="statement">Research and personal use. These measurements and the AI text are not a diagnosis.</p>
+      </div>
+      <div class="limits__list">
+        <ul class="limits">
+          <li>Scans are supine, so spine angles and circumferences differ from standing references.</li>
+          <li>Some cut-offs come from CT or DXA populations, and say so where shown.</li>
+          <li>Magnitude-Dixon fat fraction is an estimate, not multi-echo PDFF.</li>
+          <li>The aneurysm screen misses about one in four. It is a screen, not a rule-out.</li>
+          <li>Experimental modules carry a reliability flag.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="container">
+    <p class="foot__mark">MRI Workstation</p>
+    <p class="foot__line">A local, GPU-accelerated workstation for whole-body MRI, calibrated to a Siemens 1.5 T whole-body Dixon protocol. Built by Craig Spergel, DO.</p>
+    <div class="foot__rule">
+      <div class="foot__links">
+        <a href="#look">What it looks like</a>
+        <a href="#read">The read</a>
+        <a href="#screening">Screening</a>
+        <a href="#sources">Sources</a>
+        <a href="#peeled">The peeled view</a>
+        <a href="#limits">Limits</a>
+      </div>
+      <small>Segmentation: TotalSegmentator and MRSegmentator under Apache-2.0, MuscleMap under MIT. Aneurysm detector: Di Noto and colleagues, 2023, under Apache-2.0.</small>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.documentElement.classList.add('js');
+  (function () {
+    var stage = document.querySelector('.peel__stage');
+    if (stage) {
+      var shots = stage.querySelectorAll('img');
+      var btns = document.querySelectorAll('.peel__btn');
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var i = Number(btn.dataset.peel);
+          shots.forEach(function (img, n) { img.classList.toggle('is-on', n === i); });
+          btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+        });
+      });
+    }
+    // With scripting on, the native control bar is held back so it does not sit
+    // across the poster; the page’s own play button brings it in on first play.
+    document.querySelectorAll('.playbtn').forEach(function (btn) {
+      var video = btn.parentElement.querySelector('video');
+      if (!video) { btn.remove(); return; }
+      video.removeAttribute('controls');
+      btn.addEventListener('click', function () {
+        video.setAttribute('controls', '');
+        btn.remove();
+        var p = video.play();
+        if (p && p.catch) p.catch(function () {});
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>

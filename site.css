@@ -128,57 +128,47 @@ figcaption { font-size: var(--text-sm); color: var(--color-muted); max-width: 70
 .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xs); }
 .hero__meta { font-size: var(--text-sm); color: var(--color-muted); max-width: 48ch; }
 
-.peel { grid-column: 8 / span 5; display: grid; gap: var(--space-md); justify-items: center; }
+.peel { grid-column: 8 / span 5; display: grid; gap: var(--space-md); justify-items: center; margin: 0; }
 .peel__stage {
   position: relative;
-  /* sized from the height so the frame hugs the capture instead of letterboxing it */
-  width: min(100%, calc(58svh * 11 / 14));
-  aspect-ratio: 11 / 14;
-  height: auto;
+  background: transparent;
+  width: min(100%, calc(62svh * 72 / 88));
+  aspect-ratio: 72 / 88;
   margin-inline: auto;
-  border-radius: var(--radius-card);
-  outline: var(--rule-hair) solid var(--color-rule-2);
-  outline-offset: -1px;
   overflow: hidden;
 }
-.peel__stage img {
+.peelfilm {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  /* the film carries its own grey studio backdrop; feather it so the plate
+     dissolves into the page instead of sitting on it as a lighter rectangle */
+  -webkit-mask-image: radial-gradient(118% 92% at 50% 48%, #000 52%, transparent 100%);
+  mask-image: radial-gradient(118% 92% at 50% 48%, #000 52%, transparent 100%);
+}
+.peel__pause {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  opacity: 0;
-  transition: opacity var(--dur-long) var(--ease-out);
-}
-.peel__stage img.is-on { opacity: 1; }
-.peel__control { display: grid; gap: var(--space-sm); justify-items: center; }
-.peel__switch {
-  display: inline-flex;
-  gap: var(--space-3xs);
-  padding: var(--space-3xs);
-  background: var(--color-paper-3);
-  border: var(--rule-hair) solid var(--color-rule);
-  border-radius: var(--radius-pill);
-}
-.peel__btn {
-  min-height: 40px;
+  inset-block-end: var(--space-sm);
+  inset-inline-end: var(--space-sm);
+  min-height: 34px;
   padding: 0 var(--space-md);
-  border: var(--rule-hair) solid transparent;
   border-radius: var(--radius-pill);
-  background: transparent;
+  border: var(--rule-hair) solid var(--color-rule-2);
+  background: color-mix(in oklab, var(--color-paper) 72%, transparent);
   color: var(--color-ink-2);
   font-size: var(--text-sm);
   cursor: pointer;
-  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+  opacity: 0;
+  transition: opacity var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
 }
-.peel__btn:hover { color: var(--color-accent); }
-.peel__btn[aria-pressed="true"] {
-  background: color-mix(in oklab, var(--color-accent) 16%, transparent);
-  border-color: color-mix(in oklab, var(--color-accent) 50%, transparent);
-  color: var(--color-accent);
-  font-weight: 600;
+.peel__stage:hover .peel__pause, .peel__pause:focus-visible { opacity: 1; }
+.peel__pause:hover { color: var(--color-accent); }
+.peel__cap { font-size: var(--text-sm); color: var(--color-muted); max-width: 42ch; text-align: center; }
+
+/* a visitor who asked for less motion gets the poster, not a turning body */
+@media (prefers-reduced-motion: reduce) {
+  .peelfilm { display: none; }
+  .peel__stage { background-image: url("./media/peel-poster.webp"); background-size: cover; background-position: center; }
+  .peel__pause { display: none; }
 }
-.peel__btn:active { background: var(--color-paper-4); }
 
 /* ---------- rows ---------- */
 

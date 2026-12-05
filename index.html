@@ -49,23 +49,16 @@
         </div>
       </div>
 
-      <div class="peel">
+      <figure class="peel">
         <div class="peel__stage">
-          <img src="./images/peel-1-you.webp" width="1100" height="1400" alt="Head and torso, the body surface rebuilt in 3D from the scan." loading="eager" decoding="async">
-          <img src="./images/peel-2-muscles.webp" class="is-on" width="1100" height="1400" alt="The same head and torso with the skin made translucent, showing the brain, cervical spine, lungs, heart, liver and shoulder muscles." loading="eager" decoding="async" fetchpriority="high">
-          <img src="./images/peel-3-organs.webp" width="1100" height="1400" alt="The same head and torso with the muscles removed, showing the organs and skeleton alone." loading="eager" decoding="async">
+          <video class="peelfilm" autoplay muted loop playsinline preload="metadata"
+                 poster="./media/peel-poster.webp" width="720" height="880"
+                 aria-label="A slow turn of the body rebuilt from the scan, one half smooth ivory skin, the other half the muscle underneath."></video>
+          <button type="button" class="peel__pause" aria-pressed="false">Pause</button>
         </div>
-        <div class="peel__control">
-          <span class="label" id="peel-label">Peel back the layers</span>
-          <div class="peel__switch" role="group" aria-labelledby="peel-label">
-            <button type="button" class="peel__btn" aria-pressed="false" data-peel="0">Surface</button>
-            <button type="button" class="peel__btn" aria-pressed="true" data-peel="1">Muscles</button>
-            <button type="button" class="peel__btn" aria-pressed="false" data-peel="2">Organs</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+        <figcaption class="peel__cap">Half skin, half muscle, built from the scan&rsquo;s own shapes. An illustration, for looking, not measuring.</figcaption>
+      </figure>
+</section>
 
   <!-- Rows: the argument, in the order the pipeline runs -->
   <section class="section">
@@ -351,29 +344,6 @@
     </div>
   </section>
 
-  <!-- Split: the peeled film -->
-  <section class="section band" id="peeled">
-    <div class="container grid12 split split--film">
-      <div class="split__text">
-        <h2>The peeled view</h2>
-        <p class="lead">Half porcelain skin, half muscle, turned slowly in front of you.</p>
-        <p>Blender builds the scene from the scan’s own skin hull and muscle surfaces, and local AI models polish the look. Nothing is tuned per person: the muscle side is whichever arm the scan captured best, and holes in the muscle wall are patched from the skin.</p>
-        <p class="note">It is an illustration made from the scan’s shapes, for looking, not for measuring. The app lists every liberty it takes: the frame stops below the face, the forearm is cut at the elbow, and the skin is never pulled over the breasts or groin.</p>
-      </div>
-      <figure class="split__visual split__visual--portrait">
-        <div class="media">
-          <video class="vid" controls preload="none" playsinline muted loop poster="./media/peel-poster.webp" width="720" height="880" aria-label="A turntable film of the body, one half smooth ivory skin, the other half the muscle underneath.">
-            <source src="./media/peel-film.mp4" type="video/mp4">
-          </video>
-          <button type="button" class="playbtn">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>
-            Play the turn
-          </button>
-        </div>
-      </figure>
-    </div>
-  </section>
-
   <!-- Bento: the rest of the study -->
   <section class="section">
     <div class="container">
@@ -466,7 +436,6 @@
         <a href="#screening">Screening</a>
         <a href="#models">Models</a>
         <a href="#sources">Sources</a>
-        <a href="#peeled">The peeled view</a>
         <a href="#limits">Limits</a>
       </div>
       <small>Segmentation: TotalSegmentator and MRSegmentator under Apache-2.0, MuscleMap under MIT. Aneurysm detector: Di Noto and colleagues, 2023, under Apache-2.0.</small>
@@ -477,18 +446,21 @@
 <script>
   document.documentElement.classList.add('js');
   (function () {
-    var stage = document.querySelector('.peel__stage');
-    if (stage) {
-      var shots = stage.querySelectorAll('img');
-      var btns = document.querySelectorAll('.peel__btn');
-      btns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var i = Number(btn.dataset.peel);
-          shots.forEach(function (img, n) { img.classList.toggle('is-on', n === i); });
-          btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+    // the hero film: source attached by script so a reduced-motion visitor never downloads it
+    var film = document.querySelector('.peelfilm');
+    var pause = document.querySelector('.peel__pause');
+    if (film && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      film.src = './media/peel-film.mp4';
+      var p0 = film.play(); if (p0 && p0.catch) p0.catch(function () {});
+      if (pause) {
+        pause.addEventListener('click', function () {
+          var playing = !film.paused;
+          if (playing) { film.pause(); } else { film.play(); }
+          pause.textContent = playing ? 'Play' : 'Pause';
+          pause.setAttribute('aria-pressed', String(playing));
         });
-      });
-    }
+      }
+    } else if (pause) { pause.remove(); }
     // With scripting on, the native control bar is held back so it does not sit
     // across the poster; the page’s own play button brings it in on first play.
     document.querySelectorAll('.playbtn').forEach(function (btn) {

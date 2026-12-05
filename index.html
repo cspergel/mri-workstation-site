@@ -29,8 +29,8 @@
       <a href="#look">What it looks like</a>
       <a href="#read">The read</a>
       <a href="#screening">Screening</a>
+      <a href="#models">Models</a>
       <a href="#sources">Sources</a>
-      <a href="#limits">Limits</a>
     </nav>
   </div>
 </header>
@@ -187,7 +187,7 @@
     <div class="container">
       <div class="head">
         <h2>Screening for pathology</h2>
-        <p class="lead">The brain-artery aneurysm screen runs three independent methods, and will not show you a spot that only one of them found.</p>
+        <p class="lead">The brain-artery aneurysm screen runs four independent methods, and will not show you a spot that only one of them found.</p>
       </div>
       <div class="grid12 split split--flip">
         <figure class="split__visual">
@@ -197,17 +197,18 @@
         </figure>
         <div class="split__text">
           <ol class="methods">
-            <li><span class="methods__n">1</span><span>A shape screen, flagging an inscribed radius at least 1.5 times the parent artery. It is a trigger for the other two, never a detector on its own.</span></li>
-            <li><span class="methods__n">2</span><span>A trained detector published by Di Noto and colleagues in 2023, weights under Apache-2.0, ported to PyTorch and checked against the original outputs to within 4 parts in a million.</span></li>
-            <li><span class="methods__n">3</span><span>An AI review of the images themselves.</span></li>
+            <li><span class="methods__n">1</span><span>A <strong>shape screen</strong>, flagging an inscribed radius at least 1.5 times the parent artery. It is a trigger for the others, never a detector on its own.</span></li>
+            <li><span class="methods__n">2</span><span>A <strong>trained detector</strong> published by Di Noto and colleagues in 2023, ported to PyTorch and checked against the original outputs to within 4 parts in a million.</span></li>
+            <li><span class="methods__n">3</span><span>The <strong>RSNA 2025 challenge model</strong> that took second place, giving a probability for the scan and for each of 13 artery sites.</span></li>
+            <li><span class="methods__n">4</span><span>An <strong>AI review</strong> of zoomed projections of every candidate, separating an aneurysm from an infundibulum, a loop or an overlap.</span></li>
           </ol>
-          <p>A call is <strong>confirmed</strong> when at least two methods support it and none is against. One method alone, or disagreement, makes it <strong>possible</strong>. A spot backed only by the shape screen is never shown.</p>
+          <p>A call is <strong>confirmed</strong> when at least two methods support it and none is against. One method alone, or disagreement, makes it <strong>possible</strong>. A spot backed only by the shape screen is never shown, and a clear result is only called a clear result when both trained models actually ran.</p>
         </div>
       </div>
 
       <div class="subhead">
         <h3>Checked against scans it had never seen</h3>
-        <p>The Lausanne TOF-MRA cohort, OpenNeuro ds003949: 15 patients carrying 15 aneurysms from 3.9 to 20 mm, and 5 controls. Each subject was scored only by the fold that never trained on it.</p>
+        <p>Both trained models were run on the Lausanne TOF-MRA cohort, OpenNeuro ds003949: 15 patients carrying 15 aneurysms from 3.9 to 20 mm, with controls. The detector scored each subject only by the fold that never trained on it.</p>
       </div>
       <div class="tablewrap" tabindex="0" role="region" aria-label="Aneurysm detector sensitivity at each cutoff, scrollable">
         <table>
@@ -223,7 +224,38 @@
           </tbody>
         </table>
       </div>
-      <p class="note">Seventy-three per cent, with a 95% confidence interval from 48 to 89. It misses about one aneurysm in four, and five of the eleven it found scored in the same band as most of the false alarms. That is why nothing reaches you on the strength of the detector alone.</p>
+      <p class="note">Seventy-three per cent, with a 95% confidence interval from 48 to 89. It misses about one aneurysm in four, and five of the eleven it found scored in the same band as most of the false alarms. The RSNA model, run over the same patients against 25 controls, flagged 13 of the 15 and 2 of the 25. Neither is good enough alone, which is the whole reason there are four of them.</p>
+    </div>
+  </section>
+
+  <!-- Table: every model named -->
+  <section class="section band" id="models">
+    <div class="container">
+      <div class="head">
+        <h2>Every model, named</h2>
+        <p class="lead">Nothing here is a proprietary engine. Each model is published, each one runs on this machine, and each is listed with what it is actually for.</p>
+      </div>
+      <div class="tablewrap" tabindex="0" role="region" aria-label="The published models the workstation runs, scrollable">
+        <table>
+          <thead>
+            <tr><th scope="col">Model</th><th scope="col">What it does here</th><th scope="col">Where it comes from</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>TotalSegmentator MRI</td><td>About 50 organs and vessels, each vertebra, trunk and limbs</td><td>Open weights, Apache-2.0</td></tr>
+            <tr><td>MRSegmentator 2.0</td><td>The fat compartments and the abdominal wall muscles</td><td>Open weights, Apache-2.0</td></tr>
+            <tr><td>MuscleMap</td><td>113 individual muscles, whole body</td><td>Open weights, MIT</td></tr>
+            <tr><td>TotalSpineSeg</td><td>Cord, canal, every vertebra and every disc</td><td>Warszawer 2025, open nnU-Net</td></tr>
+            <tr><td>WMH-SynthSeg</td><td>Brain volumes and white-matter hyperintensities on thick clinical slices</td><td>Laso 2024, ships with FreeSurfer</td></tr>
+            <tr><td>SynthBA</td><td>Brain age, reported as a range because its own error is about 4.7 years</td><td>Puglisi 2024<span class="src">arXiv:2406.00365</span></td></tr>
+            <tr><td>TopCoW 2024 winner</td><td>Labels the arteries of the circle of Willis</td><td>Charité Lab for AI in Medicine</td></tr>
+            <tr><td>Aneurysm detector</td><td>Finds candidate aneurysms on time-of-flight angiography</td><td>Di Noto 2023<span class="src">doi:10.1007/s12021-022-09597-0</span></td></tr>
+            <tr><td>RSNA 2025, second place</td><td>Aneurysm probability for the scan and for 13 artery sites</td><td>BraveCoWCoW, weights Apache-2.0</td></tr>
+            <tr><td>VIBESegmentator 282</td><td>Catches water and fat images swapped by the scanner, before anything is measured from them</td><td>Graf 2025<span class="src">arXiv:2502.14659</span></td></tr>
+            <tr><td>SynthStrip</td><td>Separates brain from skull before the brain models run</td><td>Ships with FreeSurfer</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Beside the trained models, several screens are plain measurement on the segmentations: a second reader that hunts focal bright spots on T2 and dark spots on diffusion inside each organ, a lymph node survey that measures every candidate against its own nodal station threshold, a small-vessel-disease score, hip and spine geometry, and a muscle oedema map.</p>
     </div>
   </section>
 
@@ -410,11 +442,12 @@
       </div>
       <div class="limits__list">
         <ul class="limits">
-          <li>Scans are supine, so spine angles and circumferences differ from standing references.</li>
-          <li>Some cut-offs come from CT or DXA populations, and say so where shown.</li>
-          <li>Magnitude-Dixon fat fraction is an estimate, not multi-echo PDFF.</li>
-          <li>The aneurysm screen misses about one in four. It is a screen, not a rule-out.</li>
-          <li>Experimental modules carry a reliability flag.</li>
+          <li>A whole-body MRI is not proven to lower cancer deaths in people without symptoms. It misses small lesions and whole organs, sees lung nodules far less well than CT, and finds harmless things that then need chasing.</li>
+          <li>It replaces none of the standard screening tests, which the app lists for your age and sex alongside its own findings.</li>
+          <li>Without contrast it is not a breast screen. Larger cysts and some solid masses show; small cancers routinely do not.</li>
+          <li>The aneurysm screen is a screen, not a rule-out: the better of its two trained models still missed 2 patients in 15.</li>
+          <li>Scans are supine, so spine angles and circumferences differ from standing references, and some cut-offs come from CT or DXA populations.</li>
+          <li>Magnitude-Dixon fat fraction is an estimate, not multi-echo PDFF. Experimental modules carry a reliability flag.</li>
         </ul>
       </div>
     </div>
@@ -431,6 +464,7 @@
         <a href="#look">What it looks like</a>
         <a href="#read">The read</a>
         <a href="#screening">Screening</a>
+        <a href="#models">Models</a>
         <a href="#sources">Sources</a>
         <a href="#peeled">The peeled view</a>
         <a href="#limits">Limits</a>

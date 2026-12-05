@@ -182,7 +182,7 @@ figcaption { font-size: var(--text-sm); color: var(--color-muted); max-width: 70
 
 /* ---------- rows ---------- */
 
-.rows { border-top: var(--rule-hair) solid var(--color-rule); }
+.rows { margin: 0; padding: 0; list-style: none; border-top: var(--rule-hair) solid var(--color-rule); }
 .rows > li {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -277,7 +277,7 @@ figure { margin: 0; }
 
 .pinned { align-items: start; }
 .pinned__visual { grid-column: 1 / span 7; position: sticky; top: calc(72px + var(--space-xl)); display: grid; gap: var(--space-md); }
-.pinned__panels { grid-column: 9 / span 4; display: grid; gap: var(--space-3xl); }
+.pinned__panels { grid-column: 9 / span 4; margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-3xl); }
 .pinned__panels > li { display: grid; gap: var(--space-sm); padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule-2); }
 .pinned__panels p { color: var(--color-ink-2); }
 
@@ -314,7 +314,7 @@ td .src { font-family: var(--font-outlier); font-size: var(--text-sm); color: va
 /* ---------- limits ---------- */
 
 .statement { font-size: var(--text-section); line-height: 1.12; letter-spacing: var(--tracking-display); color: var(--color-ink); max-width: 20ch; font-weight: 600; }
-.limits { display: grid; gap: var(--space-md); }
+.limits { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-lg); }
 .limits > li { padding-left: var(--space-md); border-left: 2px solid var(--color-caution); color: var(--color-ink-2); }
 
 /* ---------- footer ---------- */

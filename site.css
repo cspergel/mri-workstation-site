@@ -155,7 +155,8 @@ button:disabled { color: var(--color-muted); background: var(--color-paper-2); c
 
 .composition { background: var(--color-paper-2); color: var(--color-ink); border-bottom: 1px solid var(--color-rule); }
 .composition__layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: clamp(var(--space-md), 2.8vw, 36px); align-items: start; }
-.composition__visual { grid-area: 1 / 1; }
+.composition__visual { grid-area: 1 / 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); align-items: start; }
+.composition__visual figcaption strong { display: block; margin-bottom: var(--space-2xs); }
 .composition__summary > h3 { margin-bottom: var(--space-md); }
 .composition__stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); margin: 0; }
 .composition__stats > div { display: grid; align-content: start; padding-top: var(--space-sm); border-top: 1px solid var(--color-rule-2); }
@@ -301,6 +302,7 @@ tr.is-used td { color: var(--color-link); font-weight: 700; }
   .viewer__tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2xs) var(--space-xs); }
   .viewer__tabs button { text-align: start; }
   .viewer__tabs button, .wordmark { font-size: var(--text-sm); }
+  .composition__visual { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
   .nav__links { column-gap: var(--space-2xs); font-size: var(--text-xs); }
   .figures { gap: var(--space-sm); }
   .figures .label { font-size: var(--text-sm); line-height: 1.3; }

@@ -66,7 +66,9 @@ de-identifies itself. No patient name, date of birth, MRN or accession number ap
 Nothing from the Spergel, Mariya or Milko studies is used, with one exception: `peel-film.mp4`
 is the file already published on spergelhealth.ai.
 
-The abdominal-wall detail is cropped from the workstation tour at about 0:03.
+The main muscle view is cropped from the Alex Demo walkthrough (60-second v3, 0:05).
+The axial Dixon detail is cropped from the outlined MRI capture (20_workstation_outlines.png).
+The abdominal-wall close-up is cropped from the shorter workstation tour at about 0:03.
 
 If you swap in a new capture, check it for burned-in text first. Burned-in DICOM headers and
 skin-surface 3D renders are the two things that can identify someone after a name is stripped.
@@ -76,8 +78,7 @@ skin-surface 3D renders are the two things that can identify someone after a nam
 | On the page | Source |
 | --- | --- |
 | about 190 structures, a hundred muscles | project `README.md`, segmentation ensemble section |
-| 13.4% body fat, 88.4 lb skeletal muscle, 1.1 L visceral fat | Alex Demo guided overview, muscle layer (anatomy-layers.webp) |
-| about 152 lb fat-free mass | Rounded calculation from the demo overview: 176 lb × (1 − 0.134) |
+| 13.4% body fat, 69.1 kg fat-free mass, 40.1 kg skeletal muscle, 1.1 L visceral fat | Alex Demo workstation overview (20_workstation_outlines.png) |
 | 19 reference tables | `docs/research/reference-norms.md`, count of `## Table` headings |
 | 96 sources tagged (50 full text, 32 abstract, 6 secondary, 8 derived) | same file, `[FT]`/`[ABS]`/`[SEC]`/`[DERIVED]` tags outside the legend |
 | 15 values listed as not found | same file, the `## NOT FOUND / NOT VERIFIED` section |

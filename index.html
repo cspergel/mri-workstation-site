@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MRI Workstation · Whole-body MRI analysis</title>
-<meta name="description" content="Explore an MRI Workstation demo: about 190 structures from a whole-body scan, measured against published references, with findings linked to their images.">
+<meta name="description" content="Explore MRI estimates of body fat, fat-free mass and skeletal muscle, then see how the workstation maps anatomy and links findings to their images.">
 <meta name="theme-color" content="#0c1619">
 <meta property="og:title" content="MRI Workstation · Whole-body MRI analysis">
-<meta property="og:description" content="Explore the anatomy, measurements and image-linked findings from a whole-body MRI demo.">
+<meta property="og:description" content="See body fat, fat-free mass, skeletal muscle and image-linked findings from a whole-body MRI demo.">
 <meta property="og:image" content="https://cspergel.github.io/mri-workstation-site/images/linked-views.webp">
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,8 +30,8 @@
       MRI Workstation
     </a>
     <nav class="nav__links" aria-label="Sections">
+      <a href="#body-composition">Composition</a>
       <a href="#look">Demo</a>
-      <a href="#workflow">Workflow</a>
       <a href="#screening">Screening</a>
       <a href="#sources">Sources</a>
       <a href="#limits">Limits</a>
@@ -47,8 +47,8 @@
         <h1 id="hero-title">A whole-body MRI, <span>taken apart.</span></h1>
         <p class="lead">About 190 structures, measured against published references and linked to images.</p>
         <div class="hero__actions">
-          <a class="btn btn--primary" href="#look">Explore the demo <span aria-hidden="true">↓</span></a>
-          <a class="hero__link" href="#sources">View the references</a>
+          <a class="btn btn--primary" href="#body-composition">Explore body composition <span aria-hidden="true">↓</span></a>
+          <a class="hero__link" href="#look">Explore the demo</a>
         </div>
       </div>
       <figure class="anatomy">
@@ -72,6 +72,59 @@
           </dl>
         </figcaption>
       </figure>
+    </div>
+  </section>
+
+  <section class="section composition" id="body-composition" aria-labelledby="composition-title">
+    <div class="container">
+      <div class="head head--split">
+        <h2 id="composition-title">Body composition</h2>
+        <p class="lead">A Dixon MRI can show where fat is stored and how muscle is distributed. The workstation combines the scan with body weight to estimate body fat and fat-free mass.</p>
+      </div>
+      <div class="composition__layout">
+        <div class="composition__summary">
+          <h3>Measurements from the demo study</h3>
+          <dl class="composition__stats">
+            <div>
+              <dt>Estimated body fat</dt>
+              <dd>13.4%</dd>
+            </div>
+            <div>
+              <dt>Fat-free mass</dt>
+              <dd>About 152 lb</dd>
+            </div>
+            <div>
+              <dt>Estimated skeletal muscle</dt>
+              <dd>88.4 lb</dd>
+            </div>
+            <div>
+              <dt>Visceral fat volume</dt>
+              <dd>1.1 L</dd>
+            </div>
+          </dl>
+          <p class="composition__note">The fat-free mass shown here is derived from the demo’s displayed weight (176 lb) and body-fat estimate. It includes muscle, organs, bone and water.</p>
+        </div>
+        <figure class="figure composition__visual">
+          <div class="media">
+            <img src="./images/anatomy-layers.webp" width="1600" height="900" alt="The workstation’s guided overview shows the 3D organ and skeleton view beside a summary of body fat, skeletal muscle and visceral fat." loading="lazy" decoding="async">
+          </div>
+          <figcaption>Body composition in the workstation’s guided overview. <a href="./images/anatomy-layers.webp">Open app screenshot</a></figcaption>
+        </figure>
+      </div>
+      <ul class="composition__details">
+        <li>
+          <h3>Where fat is stored</h3>
+          <p>See fat around the organs, under the skin and in the hips and thighs. The app also estimates liver fat separately. <a href="./images/fat-map.webp">See the fat map</a>.</p>
+        </li>
+        <li>
+          <h3>Lean tissue and muscle</h3>
+          <p>See lean soft tissue and fat-free mass index (FFMI), which adjusts for height. The muscle map shows individual volumes, fat infiltration and left-to-right differences. <a href="./images/rail-muscles.webp">See a muscle breakdown</a>.</p>
+        </li>
+        <li>
+          <h3>Compare with a baseline</h3>
+          <p>Check the <a href="#sources">population references</a> behind each comparison. With a prior scan, see which <a href="#change">changes exceed expected measurement noise</a>.</p>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -143,14 +196,6 @@
         <summary>More workstation views</summary>
         <div class="disclosure__body">
           <ul class="gallery">
-            <li>
-              <figure>
-                <div class="media">
-                  <img src="./images/anatomy-layers.webp" width="1600" height="900" alt="The guided tour shows an organ-layer rendering of the full body with the lungs, abdominal organs and skeleton visible through translucent skin." loading="lazy" decoding="async">
-                </div>
-                <figcaption><strong>Anatomy layers</strong> The guided tour peels back the skin and muscle layers to show the organs in place.</figcaption>
-              </figure>
-            </li>
             <li>
               <figure>
                 <div class="media">
@@ -548,6 +593,7 @@
     <p class="foot__line">A local, GPU-accelerated workstation for whole-body MRI, calibrated to a Siemens 1.5 T whole-body Dixon protocol. Built by Craig Spergel, DO.</p>
     <div class="foot__rule">
       <div class="foot__links">
+        <a href="#body-composition">Body composition</a>
         <a href="#look">Demo</a>
         <a href="#workflow">Workflow</a>
         <a href="#screening">Screening</a>

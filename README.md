@@ -25,7 +25,8 @@ Push to `main` to publish. Pages usually rebuilds in about a minute.
 ## Page structure
 
 The anatomy stage shows a Dixon reconstruction and measured muscle volumes from the
-same scan. The demo gallery leads into the workflow, the aneurysm screening evaluation,
+same scan. The body composition section highlights fat-free mass, fat and muscle estimates,
+and visceral fat. The demo gallery leads into the workflow, the aneurysm screening evaluation,
 population references, model provenance, longitudinal comparison, the video tour and limits.
 
 ## Files
@@ -73,6 +74,8 @@ skin-surface 3D renders are the two things that can identify someone after a nam
 | On the page | Source |
 | --- | --- |
 | about 190 structures, a hundred muscles | project `README.md`, segmentation ensemble section |
+| 13.4% body fat, 88.4 lb skeletal muscle, 1.1 L visceral fat | Alex Demo guided overview (anatomy-layers.webp) |
+| about 152 lb fat-free mass | Rounded calculation from the demo overview: 176 lb × (1 − 0.134) |
 | 19 reference tables | `docs/research/reference-norms.md`, count of `## Table` headings |
 | 96 sources tagged (50 full text, 32 abstract, 6 secondary, 8 derived) | same file, `[FT]`/`[ABS]`/`[SEC]`/`[DERIVED]` tags outside the legend |
 | 15 values listed as not found | same file, the `## NOT FOUND / NOT VERIFIED` section |

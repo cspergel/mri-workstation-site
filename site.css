@@ -268,12 +268,14 @@ tr.is-used td { color: var(--color-link); font-weight: 700; }
 .limits > li { border-inline-start-color: var(--color-caution); }
 .foot { padding-block: clamp(var(--space-xl), 6vw, 72px); }
 .foot__mark { font: 400 clamp(2.8rem, 6vw, 5.5rem)/1 var(--font-display); }
-.foot__line { margin-top: var(--space-sm); color: var(--color-night-muted); max-width: 50ch; }
 .foot__rule { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--color-night-rule); }
 .foot__links { display: flex; flex-wrap: wrap; gap: var(--space-xs) 20px; margin-bottom: var(--space-sm); }
 .foot a { display: inline-flex; align-items: center; min-height: 44px; }
 .foot a:hover { color: var(--color-accent); }
-.foot small { color: var(--color-night-muted); }
+.foot__credits { border-top: 1px solid var(--color-night-rule); color: var(--color-night-muted); font-size: var(--text-sm); }
+.foot__credits summary { min-height: 44px; padding-block: var(--space-sm); cursor: pointer; }
+.foot__credits summary:hover { color: var(--color-accent); }
+.foot__credits p { margin-bottom: var(--space-xs); }
 
 @media (max-width: 62rem) {
   .pinned__visual, .split__visual, .split--flip .split__visual { grid-column: 1 / span 6; }

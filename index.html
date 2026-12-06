@@ -401,25 +401,24 @@
         <h2>Population references</h2>
         <p class="lead">Measurements are compared with named populations. The workstation shows how closely the reference method matches the one used on the scan.</p>
       </div>
-      <div class="figures">
-        <div>
-          <span class="n">19</span>
-          <span class="label">reference tables compiled</span>
-        </div>
-        <div>
-          <span class="n">96</span>
-          <span class="label">sources tagged by how each was read</span>
-        </div>
-        <div>
-          <span class="n">15</span>
-          <span class="label">values listed as not found</span>
-        </div>
-      </div>
-      <p class="lead figures__note">Fifty read in full text, thirty-two in the abstract only, six through a named secondary source, eight derived. Where a source gave no value, none was invented.</p>
-
-      <details class="disclosure" open>
+      <details class="disclosure">
         <summary>Reference studies and cohorts</summary>
         <div class="disclosure__body">
+          <div class="figures">
+            <div>
+              <span class="n">19</span>
+              <span class="label">reference tables compiled</span>
+            </div>
+            <div>
+              <span class="n">96</span>
+              <span class="label">sources tagged by how each was read</span>
+            </div>
+            <div>
+              <span class="n">15</span>
+              <span class="label">values listed as not found</span>
+            </div>
+          </div>
+          <p class="lead figures__note">Fifty read in full text, thirty-two in the abstract only, six through a named secondary source, eight derived. Where a source gave no value, none was invented.</p>
           <div class="tablewrap" tabindex="0" role="region" aria-label="Measurements and their sources, scrollable">
             <table>
               <thead>
@@ -598,7 +597,6 @@
 <footer class="foot">
   <div class="container">
     <p class="foot__mark">MRI Workstation</p>
-    <p class="foot__line">A local, GPU-accelerated workstation for whole-body MRI, calibrated to a Siemens 1.5 T whole-body Dixon protocol. Built by Craig Spergel, DO.</p>
     <div class="foot__rule">
       <div class="foot__links">
         <a href="#body-composition">Body composition</a>
@@ -609,7 +607,11 @@
         <a href="#sources">Sources</a>
         <a href="#limits">Limits</a>
       </div>
-      <small>Segmentation: TotalSegmentator and MRSegmentator under Apache-2.0, MuscleMap under MIT. Aneurysm detector: Di Noto and colleagues, 2023, under Apache-2.0.</small>
+      <details class="foot__credits">
+        <summary>Credits and project details</summary>
+        <p>Built by Craig Spergel, DO. The workstation runs locally with GPU acceleration and is calibrated to a Siemens 1.5 T whole-body Dixon protocol.</p>
+        <p>TotalSegmentator and MRSegmentator use Apache-2.0. MuscleMap uses MIT. The Di Noto aneurysm detector uses Apache-2.0.</p>
+      </details>
     </div>
   </div>
 </footer>

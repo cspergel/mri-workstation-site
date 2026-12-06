@@ -28,6 +28,7 @@ The anatomy stage shows a Dixon reconstruction and measured muscle volumes from 
 same scan. The body composition section highlights fat-free mass, fat and muscle estimates,
 and visceral fat. The demo gallery leads into the workflow, the aneurysm screening evaluation,
 population references, model provenance, longitudinal comparison, the video tour and limits.
+Reference tables and project credits open on demand.
 
 ## Files
 

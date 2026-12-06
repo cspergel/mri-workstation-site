@@ -1,8 +1,8 @@
-# MRI Workstation showcase
+# 3DMRI.me
 
 Live: **https://cspergel.github.io/mri-workstation-site/**
 
-A standalone, static, single-page showcase. No build step, no framework, no dependencies.
+A standalone, static, single-page showcase for Tissueframe, the whole-body MRI workstation. No build step, no framework, no dependencies.
 Open `index.html`, or serve the folder:
 
 ```powershell

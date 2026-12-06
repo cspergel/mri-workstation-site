@@ -1,6 +1,6 @@
 # 3DMRI.me
 
-Live: **https://cspergel.github.io/mri-workstation-site/**
+Live: **https://3dmri.me/**
 
 A standalone, static, single-page showcase for Tissueframe, the whole-body MRI workstation. No build step, no framework, no dependencies.
 Open `index.html`, or serve the folder:

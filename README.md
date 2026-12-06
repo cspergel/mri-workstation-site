@@ -66,6 +66,8 @@ de-identifies itself. No patient name, date of birth, MRN or accession number ap
 Nothing from the Spergel, Mariya or Milko studies is used, with one exception: `peel-film.mp4`
 is the file already published on spergelhealth.ai.
 
+The abdominal-wall detail is cropped from the workstation tour at about 0:03.
+
 If you swap in a new capture, check it for burned-in text first. Burned-in DICOM headers and
 skin-surface 3D renders are the two things that can identify someone after a name is stripped.
 

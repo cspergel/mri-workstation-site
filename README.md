@@ -43,7 +43,7 @@ population references, model provenance, longitudinal comparison, the video tour
 | `media/peel-film.mp4` | the peeled turntable (720x880, 0.7 MB), the same file published on spergelhealth.ai |
 
 Both videos use posters and wait for a play action. With JavaScript off, the anatomy poster,
-each of the three main gallery views, and the tour's native video controls are available.
+each of the four main gallery views, and the tour's native video controls are available.
 
 ## Design
 

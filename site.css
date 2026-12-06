@@ -277,7 +277,8 @@ tr.is-used td { color: var(--color-link); font-weight: 700; }
   .viewer__panel a { justify-self: start; }
 }
 @media (max-width: 30rem) {
-  .viewer__tabs { column-gap: var(--space-xs); }
+  .viewer__tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2xs) var(--space-xs); }
+  .viewer__tabs button { text-align: start; }
   .viewer__tabs button, .wordmark { font-size: var(--text-sm); }
   .figures { gap: var(--space-sm); }
   .figures .label { font-size: var(--text-sm); line-height: 1.3; }

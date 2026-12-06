@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0c1619">
 <meta property="og:title" content="MRI Workstation · Whole-body MRI analysis">
 <meta property="og:description" content="Explore the anatomy, measurements and image-linked findings from a whole-body MRI demo.">
-<meta property="og:image" content="https://cspergel.github.io/mri-workstation-site/images/fat-map.webp">
+<meta property="og:image" content="https://cspergel.github.io/mri-workstation-site/images/linked-views.webp">
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -81,13 +81,26 @@
         <div>
           <h2>Explore the workstation</h2>
         </div>
-        <p class="lead">See the same study through its fat compartments, MRI slices and brain measurements. Dixon outlines stay aligned across co-registered sequences.</p>
+        <p class="lead">Follow a finding across an MRI slice, the 3D anatomy and the read. Then see how the workstation measures fat, outlines anatomy and compares brain volumes.</p>
       </div>
       <div class="viewer">
         <div class="viewer__tabs" hidden>
+          <button type="button" id="tab-linked" aria-controls="view-linked">Linked 2D and 3D</button>
           <button type="button" id="tab-composition" aria-controls="view-composition">Body composition</button>
           <button type="button" id="tab-slices" aria-controls="view-slices">MRI slices</button>
           <button type="button" id="tab-brain" aria-controls="view-brain">Brain volumes</button>
+        </div>
+        <div class="viewer__panel" id="view-linked">
+          <figure>
+            <div class="media">
+              <img src="./images/linked-views.webp" width="2400" height="1350" alt="The workstation's linked view shows an MRI slice with a marked sinus finding, a matching plane on the 3D body and the finding's measurements in the read panel." loading="lazy" decoding="async">
+            </div>
+            <figcaption>
+              <h3>Linked 2D and 3D</h3>
+              <p>Select a point in the MRI or the 3D view and the other view moves to the same location.</p>
+              <a href="./images/linked-views.webp">Open full image <span aria-hidden="true">&#8599;</span></a>
+            </figcaption>
+          </figure>
         </div>
         <div class="viewer__panel" id="view-composition">
           <figure>
@@ -133,6 +146,14 @@
             <li>
               <figure>
                 <div class="media">
+                  <img src="./images/anatomy-layers.webp" width="1600" height="900" alt="The guided tour shows an organ-layer rendering of the full body with the lungs, abdominal organs and skeleton visible through translucent skin." loading="lazy" decoding="async">
+                </div>
+                <figcaption><strong>Anatomy layers</strong> The guided tour peels back the skin and muscle layers to show the organs in place.</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure>
+                <div class="media">
                   <img src="./images/rail-exploded.webp" alt="Every structure pulled apart. An exploded view rendered from the meshes, nothing hidden behind anything else." width="1500" height="2016" loading="lazy" decoding="async">
                 </div>
                 <figcaption><strong>Exploded anatomy</strong> Meshes pulled apart to reveal overlapping structures.</figcaption>
@@ -168,14 +189,6 @@
                   <img src="./images/rail-outlines.webp" alt="Outlines on the slice. A label drawn on the Dixon lands on T2 and STIR too." width="1500" height="844" loading="lazy" decoding="async">
                 </div>
                 <figcaption><strong>Outlines on the slice</strong> A label drawn on the Dixon lands on T2 and STIR too.</figcaption>
-              </figure>
-            </li>
-            <li>
-              <figure>
-                <div class="media">
-                  <img src="./images/rail-2d3d.webp" alt="2D and 3D, linked. Click a point in one and the other goes there." width="1500" height="844" loading="lazy" decoding="async">
-                </div>
-                <figcaption><strong>2D and 3D, linked</strong> Click a point in one and the other goes there.</figcaption>
               </figure>
             </li>
             <li>

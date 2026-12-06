@@ -1,4 +1,4 @@
-# site/ — showcase site for the MRI Workstation
+# MRI Workstation showcase
 
 Live: **https://cspergel.github.io/mri-workstation-site/**
 
@@ -6,58 +6,56 @@ A standalone, static, single-page showcase. No build step, no framework, no depe
 Open `index.html`, or serve the folder:
 
 ```powershell
-python -m http.server 8080 --directory site
+python -m http.server 8080
 ```
 
-## Deployment
+## Working copy and deployment
 
-The page is published from a **separate public repo**, `cspergel/mri-workstation-site`, not
-from this one. `MRI-APP` is private and holds real patient studies, so GitHub Pages must never
-be enabled on it. To publish a change:
+Make site edits in this public repo clone. GitHub Pages serves the root of its `main` branch.
+The private MRI-APP repo contains patient studies and stays separate.
+
+Set the commit email in this clone before committing:
 
 ```powershell
-cd <a clone of cspergel/mri-workstation-site>
-# copy the contents of this site/ folder over it, keeping .nojekyll
-git add -A; git commit -m "..."; git push
+git config user.email 234611709+cspergel@users.noreply.github.com
 ```
 
-Pages rebuilds in about a minute. Commits must use the GitHub noreply address
-(`234611709+cspergel@users.noreply.github.com`); the account blocks pushes that expose a
-private email.
+Push to `main` to publish. Pages usually rebuilds in about a minute.
 
-## What is on the page
+## Page structure
 
-Hero with the peel control, then: what happens to the scan, what it looks like, point at
-anything, how the read works, screening for pathology with its held-out validation, nothing is
-measured once, where the numbers come from, the peeled view, the rest of the study, the
-workstation running, and the limits.
+The anatomy stage shows a Dixon reconstruction and measured muscle volumes from the
+same scan. The demo gallery leads into the workflow, the aneurysm screening evaluation,
+population references, model provenance, longitudinal comparison, the video tour and limits.
 
 ## Files
 
 | File | What it is |
 | --- | --- |
 | `index.html` | the whole page |
+| `site.js` | gallery tabs and on-demand rotation playback |
 | `site.css` | the page's own styles; the Hallmark stamp and its waivers are the first lines |
 | `tokens.css` | colour, type, space and motion tokens |
 | `base.css` | reset and base element rules |
 | `favicon.svg` | copied from `frontend/public/favicon.svg` |
-| `images/*.webp` | 11 captures from the app's guided tour |
+| `images/*.webp` | public demonstration captures from the workstation |
 | `media/tour-30s.mp4` | the 26-second explainer, re-encoded for the web (1280x720, 3.8 MB) |
 | `media/peel-film.mp4` | the peeled turntable (720x880, 0.7 MB), the same file published on spergelhealth.ai |
 
-About 5.6 MB in total, nearly all of it the two films. Both carry `preload="none"` and a poster,
-so nothing downloads until someone presses play. The page's own play button replaces the native
-control bar on the poster; with scripting off the native controls appear instead.
+Both videos use posters and wait for a play action. With JavaScript off, the anatomy poster,
+each of the three main gallery views, and the tour's native video controls are available.
 
 ## Design
 
-The site preserves the workstation's own **phosphor console** token system, lifted from
-`frontend/src/index.css` lines 5 to 50: ink `#04060a`, one aqua signal `#27d6bd`, amber reserved
-for caution, Instrument Sans for text and JetBrains Mono for figures and measurements. If you
-change the app's palette, change `tokens.css` to match.
+The dark anatomy stage and pale reading surface use Instrument Serif for headings,
+Instrument Sans for body copy and JetBrains Mono for measurements. The files load
+the fonts from Google Fonts with system fallbacks.
 
-Fonts load from Google Fonts. To self-host, drop the woff2 files in `fonts/`, replace the
-`<link>` in `index.html` with `@font-face` rules, and nothing else changes.
+Run the Hallmark lint from the repo root:
+
+```powershell
+node "$env:USERPROFILE/.claude/skills/hallmark/scripts/sloplint.mjs" index.html site.css --genre atmospheric
+```
 
 ## Where the imagery came from
 
@@ -79,7 +77,7 @@ skin-surface 3D renders are the two things that can identify someone after a nam
 | 96 sources tagged (50 full text, 32 abstract, 6 secondary, 8 derived) | same file, `[FT]`/`[ABS]`/`[SEC]`/`[DERIVED]` tags outside the legend |
 | 15 values listed as not found | same file, the `## NOT FOUND / NOT VERIFIED` section |
 | the six citations in the sources table | same file, the `**Citation:**` lines |
-| three-method aneurysm screen, `detection_verify` rules | `docs/research/2026-10-23-aneurysm-detector.md` |
+| aneurysm screen, `detection_verify` rules | `docs/research/2026-10-23-aneurysm-detector.md` |
 | 11 of 15 at cutoff 0.40, 1.00 false alarms, 95% CI 48 to 89 | same file, the held-out results table (`validation_app.json`) |
 | the PyTorch port agreeing to 4e-6 | same file, the Port section |
 | the peeled view's liberties | `docs/plans/HANDOFF-peel-film.md` |
@@ -87,14 +85,4 @@ skin-surface 3D renders are the two things that can identify someone after a nam
 | Siemens 1.5 T whole-body Dixon | `protocol_profile.py`, repeated in the project README |
 | model licences | the project README's "Model licences" section |
 
-No number on the page was estimated or rounded. If one changes in the project, change it here.
-
-## Still open
-
-- **Nothing links off-site.** No repository URL, contact address or domain is in the markup,
-  because none was given. The nav and footer links all point at sections of this page.
-- The tour film's burned-in captions use a condensed display face and a cursive script that
-  belong to neither the app nor this page. A re-export in the app's own type would help.
-- The strongest addition would be a screen recording of the peel slider being dragged and of a
-  lesion being measured by click. The page shows three still states of a control that is better
-  in motion.
+When an underlying result changes, update the figure here too.
